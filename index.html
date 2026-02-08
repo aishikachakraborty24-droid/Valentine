@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #ffd6e8;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .heart {
+        position: fixed;
+        color: #ff4d88;
+        font-size: 20px;
+        animation: floatHearts 8s linear infinite;
+        opacity: 0.6;
+        z-index: 0;
+    }
+
+    @keyframes floatHearts {
+        from { transform: translateY(100vh); }
+        to { transform: translateY(-10vh); }
+    }
+
+    .teddy-container {
+        position: fixed;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        text-align: center;
+    }
+
+    .teddy {
+        font-size: 120px;
+        display: inline-block;
+        animation: nodHead 2s ease-in-out infinite;
+    }
+
+    @keyframes nodHead {
+        0% { transform: rotate(0deg); }
+        25% { transform: rotate(8deg); }
+        50% { transform: rotate(0deg); }
+        75% { transform: rotate(-8deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    .kiss {
+        font-size: 28px;
+        animation: kissFly 3s linear infinite;
+        opacity: 0;
+    }
+
+    @keyframes kissFly {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-120px); opacity: 0; }
+    }
+
+    .container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        width: 90%;
+        max-width: 700px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        margin: 10px;
+        cursor: pointer;
+        border-radius: 8px;
+        border: none;
+    }
+
+    #noBtn {
+        position: absolute;
+    }
+
+    .letter {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+</style>
+</head>
+<body>
+
+<script>
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    heart.innerHTML="💖";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="teddy-container">
+    <div class="teddy">🧸</div>
+    <div class="kiss">😘</div>
+</div>
+
+<div class="container" id="step1">
+    <h1>Will you be my Valentine?</h1>
+    <button onclick="yesClicked()">Yes</button>
+    <button id="noBtn" onmouseover="moveNo()">No</button>
+</div>
+
+<div class="container" id="step2" style="display:none;">
+    <h1>Yes! I won in love 💖</h1>
+    <h2>What do you want on Valentine's Day?</h2>
+    <button onclick="finalLove()">Aishika</button>
+    <button onclick="finalLove()">Aishika</button>
+    <button onclick="finalLove()">Aishika</button>
+</div>
+
+<div class="container" id="step3" style="display:none;">
+    <h1>I love you ❤️</h1>
+    <button onclick="showLetter()">If you do the same then click here</button>
+</div>
+
+<div class="container" id="step4" style="display:none;">
+    <div class="letter">
+        Yes Sayan, It was for you, I didn't buy it, I made it myself and AI being my best friend here.
+        Trying to be a techie girlfriend to a techie boyfriend.
+        A small date is waiting for you, let me replace 14th Feb for you and let this year's memory conquer your mind.
+        With immense love, a request — forget and move on, accept it if and only if you can.
+        With all my love that had always stayed, we are together for the rest of the phase.<br><br>
+        With love,<br>
+        <b>Aishika Chakraborty Mukherjee</b>
+    </div>
+</div>
+
+<script>
+function moveNo() {
+    var btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+function yesClicked() {
+    document.getElementById("step1").style.display = "none";
+    document.getElementById("step2").style.display = "block";
+}
+
+function finalLove() {
+    document.getElementById("step2").style.display = "none";
+    document.getElementById("step3").style.display = "block";
+}
+
+function showLetter() {
+    document.getElementById("step3").style.display = "none";
+    document.getElementById("step4").style.display = "block";
+}
+</script>
+
+</body>
+</html>
